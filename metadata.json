@@ -1,0 +1,6 @@
+{
+  "name": "DailyDigest",
+  "description": "Your day, in 2 minutes. Personal news briefing, adaptive AI fitness trainer, food calorie scanner, habit tracker, and Digi coach.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

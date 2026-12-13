@@ -1,0 +1,330 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Authenticated user account, plan tier, daily usage counters, and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "plan": { "type": "string", "enum": ["free", "pro_waitlist"] },
+        "onboardingComplete": { "type": "boolean" },
+        "usage": { "type": "object" },
+        "preferences": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "plan", "onboardingComplete", "createdAt", "updatedAt"]
+    },
+    "BodyProfile": {
+      "title": "BodyProfile",
+      "description": "User body metrics, goals, training profile, safety flags, and nutrition targets.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "age": { "type": "number" },
+        "isUnder18": { "type": "boolean" },
+        "sex": { "type": "string", "enum": ["female", "male", "prefer_not_to_say"] },
+        "heightCm": { "type": "number" },
+        "weightKg": { "type": "number" },
+        "targetWeightKg": { "type": "number" },
+        "timeframeWeeks": { "type": "number" },
+        "goal": { "type": "string", "maxLength": 80 },
+        "activityLevel": { "type": "string", "maxLength": 60 },
+        "level": { "type": "string", "enum": ["beginner", "intermediate", "advanced"] },
+        "equipment": { "type": "string", "maxLength": 80 },
+        "daysPerWeek": { "type": "number" },
+        "sessionMinutes": { "type": "number" },
+        "injuries": { "type": "array" },
+        "injuryNotes": { "type": "string", "maxLength": 500 },
+        "foodPreferences": { "type": "array" },
+        "allergies": { "type": "string", "maxLength": 300 },
+        "measurements": { "type": "object" },
+        "calorieTarget": { "type": "number" },
+        "proteinTarget": { "type": "number" },
+        "carbsTarget": { "type": "number" },
+        "fatTarget": { "type": "number" },
+        "waterTargetMl": { "type": "number" },
+        "lastCheckInAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "age", "isUnder18", "goal", "activityLevel", "level", "equipment", "daysPerWeek", "sessionMinutes", "updatedAt"]
+    },
+    "WorkoutPlan": {
+      "title": "WorkoutPlan",
+      "description": "Weekly adaptive workout plan tailored to the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 160 },
+        "whyChosen": { "type": "string", "maxLength": 1000 },
+        "weekNumber": { "type": "number" },
+        "deloadWeek": { "type": "boolean" },
+        "adaptationNote": { "type": "string", "maxLength": 600 },
+        "days": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "whyChosen", "weekNumber", "days", "createdAt", "updatedAt"]
+    },
+    "WorkoutLog": {
+      "title": "WorkoutLog",
+      "description": "Logged exercise set or completed workout session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "dateKey": { "type": "string", "maxLength": 20 },
+        "planId": { "type": "string", "maxLength": 128 },
+        "dayName": { "type": "string", "maxLength": 100 },
+        "exerciseId": { "type": "string", "maxLength": 128 },
+        "exerciseName": { "type": "string", "maxLength": 160 },
+        "reps": { "type": "number" },
+        "weightKg": { "type": "number" },
+        "effort": { "type": "string", "enum": ["too_easy", "just_right", "too_hard"] },
+        "durationSec": { "type": "number" },
+        "caloriesBurned": { "type": "number" },
+        "rating": { "type": "number" },
+        "steps": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "exerciseId", "exerciseName", "reps", "weightKg", "effort", "createdAt"]
+    },
+    "FoodLog": {
+      "title": "FoodLog",
+      "description": "Meal and nutrition entry logged via photo, barcode, text, or manual input.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "dateKey": { "type": "string", "maxLength": 20 },
+        "mealType": { "type": "string", "enum": ["breakfast", "lunch", "dinner", "snack"] },
+        "items": { "type": "array" },
+        "totalCalories": { "type": "number" },
+        "proteinG": { "type": "number" },
+        "carbsG": { "type": "number" },
+        "fatG": { "type": "number" },
+        "source": { "type": "string", "enum": ["photo", "barcode", "text", "manual", "chat"] },
+        "notes": { "type": "string", "maxLength": 500 },
+        "nutriScore": { "type": "string", "maxLength": 8 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "mealType", "items", "totalCalories", "proteinG", "carbsG", "fatG", "source", "createdAt"]
+    },
+    "WaterLog": {
+      "title": "WaterLog",
+      "description": "Daily hydration intake log.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "dateKey": { "type": "string", "maxLength": 20 },
+        "ml": { "type": "number" },
+        "targetMl": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "ml", "targetMl", "updatedAt"]
+    },
+    "HabitItem": {
+      "title": "HabitItem",
+      "description": "User daily habit definition and completion history.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 100 },
+        "category": { "type": "string", "maxLength": 40 },
+        "target": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 30 },
+        "streak": { "type": "number" },
+        "completedDates": { "type": "array" },
+        "reminderTime": { "type": "string", "maxLength": 20 },
+        "paused": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "target", "unit", "streak", "completedDates", "paused", "createdAt", "updatedAt"]
+    },
+    "CheckInEntry": {
+      "title": "CheckInEntry",
+      "description": "Daily energy/sleep/mood check-in or weekly body check-in.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "dateKey": { "type": "string", "maxLength": 20 },
+        "type": { "type": "string", "enum": ["daily", "weekly"] },
+        "energy": { "type": "number" },
+        "sleep": { "type": "number" },
+        "mood": { "type": "number" },
+        "weightKg": { "type": "number" },
+        "measurements": { "type": "object" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "whatChanged": { "type": "string", "maxLength": 800 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "type", "createdAt"]
+    },
+    "ProgressPhoto": {
+      "title": "ProgressPhoto",
+      "description": "Private user progress photo stored securely for personal comparison.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "view": { "type": "string", "enum": ["front", "side"] },
+        "dateKey": { "type": "string", "maxLength": 20 },
+        "imageData": { "type": "string", "maxLength": 600000 },
+        "roughEstimateNote": { "type": "string", "maxLength": 500 },
+        "weightKg": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "view", "dateKey", "imageData", "createdAt"]
+    },
+    "DailyBriefing": {
+      "title": "DailyBriefing",
+      "description": "Personalized grounded daily news and topic briefing.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "dateKey": { "type": "string", "maxLength": 20 },
+        "length": { "type": "string", "enum": ["1min", "2min", "5min"] },
+        "topics": { "type": "array" },
+        "intro": { "type": "string", "maxLength": 800 },
+        "sections": { "type": "array" },
+        "sources": { "type": "array" },
+        "motivationalNote": { "type": "string", "maxLength": 400 },
+        "savedArticleIds": { "type": "array" },
+        "highlightedIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "length", "topics", "intro", "sections", "sources", "createdAt"]
+    },
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "Digi coach conversation metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 120 },
+        "lastMessagePreview": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual message in a Digi chat session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "chatId": { "type": "string", "maxLength": 128 },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "content": { "type": "string", "maxLength": 8000 },
+        "screenContext": { "type": "string", "maxLength": 80 },
+        "cards": { "type": "array" },
+        "sources": { "type": "array" },
+        "feedback": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "chatId", "role", "content", "createdAt"]
+    },
+    "DigiMemory": {
+      "title": "DigiMemory",
+      "description": "Long-term user-controlled memory entry for Digi.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "key": { "type": "string", "maxLength": 80 },
+        "value": { "type": "string", "maxLength": 400 },
+        "category": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "key", "value", "category", "createdAt", "updatedAt"]
+    },
+    "WaitlistEntry": {
+      "title": "WaitlistEntry",
+      "description": "Pro plan waitlist email signup.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "source": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "FeedbackEntry": {
+      "title": "FeedbackEntry",
+      "description": "User feedback or Digi quality report.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "category": { "type": "string", "maxLength": 60 },
+        "rating": { "type": "string", "maxLength": 20 },
+        "message": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["message", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Primary user account document."
+    },
+    "/users/{userId}/profile/{docId}": {
+      "schema": { "$ref": "#/entities/BodyProfile" },
+      "description": "Body basics, goals, and calculated targets."
+    },
+    "/users/{userId}/workouts/{workoutId}": {
+      "schema": { "$ref": "#/entities/WorkoutPlan" },
+      "description": "Adaptive workout plans for the user."
+    },
+    "/users/{userId}/workoutLogs/{logId}": {
+      "schema": { "$ref": "#/entities/WorkoutLog" },
+      "description": "Logged sets, workouts, and steps."
+    },
+    "/users/{userId}/foodLogs/{logId}": {
+      "schema": { "$ref": "#/entities/FoodLog" },
+      "description": "Logged meals and calorie/macro entries."
+    },
+    "/users/{userId}/waterLogs/{dateKey}": {
+      "schema": { "$ref": "#/entities/WaterLog" },
+      "description": "Daily hydration logs."
+    },
+    "/users/{userId}/habits/{habitId}": {
+      "schema": { "$ref": "#/entities/HabitItem" },
+      "description": "User habits and streaks."
+    },
+    "/users/{userId}/checkIns/{checkInId}": {
+      "schema": { "$ref": "#/entities/CheckInEntry" },
+      "description": "Daily and weekly wellness check-ins."
+    },
+    "/users/{userId}/progressPhotos/{photoId}": {
+      "schema": { "$ref": "#/entities/ProgressPhoto" },
+      "description": "Private progress photos owned strictly by the user."
+    },
+    "/users/{userId}/briefings/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyBriefing" },
+      "description": "Daily personalized briefings and saved articles."
+    },
+    "/users/{userId}/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatSession" },
+      "description": "Digi coach chat threads."
+    },
+    "/users/{userId}/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages inside a Digi chat thread."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/DigiMemory" },
+      "description": "Editable long-term Digi memory items."
+    },
+    "/waitlist/{entryId}": {
+      "schema": { "$ref": "#/entities/WaitlistEntry" },
+      "description": "Pro waitlist email signups (write-only for clients)."
+    },
+    "/feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/FeedbackEntry" },
+      "description": "App and AI quality feedback (write-only for clients)."
+    }
+  }
+}
